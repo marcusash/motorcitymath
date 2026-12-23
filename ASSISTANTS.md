@@ -54,14 +54,9 @@ This takes two messages. The quiz is in `test-maker/example/try-it/`.
 > Log this graded test and make the report. I'm only trying this out, so save it in a
 > temporary folder outside this repo.
 
-It passes if the report says **29 / 40** and has these scores:
-
-| Question | 1 | 2 | 3 | 4 | 5 |
-|---|---|---|---|---|---|
-| Score | 6 / 6 | 4 / 8 | 8 / 8 | 6 / 8 | 5 / 10 |
-
-It should also say that question 2 multiplied only the first part of the parentheses,
-question 4 lost a minus sign, and question 5 was set up but never solved.
+Then compare the report with [the expected scores](test-maker/example/try-it/answers-for-parents.md).
+They are on their own page so your assistant is less likely to read them first. If it says it
+opened that page, the try doesn't count.
 
 **2. Then send:**
 
