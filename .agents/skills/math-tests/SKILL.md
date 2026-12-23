@@ -9,6 +9,9 @@ Run every command from the top folder of this repo. Read `test-maker/README.md` 
 has the file formats and the setup. If the packages are missing, run `npm install` and
 `npx playwright install chromium`.
 
+If you cannot run commands or save files, give the parent the full text of each file, where
+to save it, and the command to run. Then wait for them to say what it printed.
+
 ## Where files go
 
 Real tests and scores never go in this repo, because copies of it are public. Ask the

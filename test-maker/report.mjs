@@ -10,7 +10,7 @@ try {
   const r = JSON.parse(fs.readFileSync(file, 'utf8')), skills = JSON.parse(fs.readFileSync(new URL('skills.json', import.meta.url), 'utf8')), bad = validate(r, skills);
   if (bad.length) throw Error('Fix the record first:\n- ' + bad.join('\n- '));
   const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'), n = v => String(Math.round(v * 100) / 100);
-  const text = s => s.split(/(\$[^$]+\$)/).map(p => /^\$.+\$$/.test(p) ? katex.renderToString(p.slice(1, -1), {throwOnError: true, strict: 'ignore'}) : esc(p)).join('');
+  const text = s => s.split(/((?<!\\)\$(?:[^$\\]|\\[^$])+\$)/).map(p => /^\$.+\$$/.test(p) ? katex.renderToString(p.slice(1, -1), {throwOnError: true, strict: 'ignore'}) : esc(p.replaceAll('\\$', '$'))).join('');
   const total = score(r), date = new Date(r.date + 'T00:00Z').toLocaleDateString('en-US', {dateStyle: 'long', timeZone: 'UTC'});
   const rows = r.questions.map(q => `<tr><td>${esc(q.number)}</td><td>${text(q.title)}</td><td>${esc(skills[q.skill])}</td><td class="r">${n(q.earned)} / ${n(q.possible)}</td></tr>`).join('');
   const missed = r.questions.filter(q => q.lost.length).map(q => `<section><h3>${esc(q.number)}. ${text(q.title)} <small>${n(q.earned)} / ${n(q.possible)}</small></h3>${q.lost.map(l => `<p><b>${LOST[l.reason]} (${n(l.points)}).</b> ${text(l.note)}${l.fix ? `<br><b>Next time:</b> ${text(l.fix)}` : ''}</p>`).join('')}</section>`).join('');
