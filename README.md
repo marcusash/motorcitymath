@@ -14,8 +14,8 @@ You need [Node](https://nodejs.org) 22 or later. Nothing goes online.
     npm start
 
 This opens the site at http://localhost:8787 with two made-up children, and prints
-their PINs and the parent password. `npm test` checks sign-in, privacy, the design and the
-test maker.
+their PINs and the parent password. `npm test` checks sign-in, privacy, the design, the
+test maker and the AI skill.
 
 ## Make it yours
 
@@ -51,6 +51,32 @@ made-up scores themselves, edit those files and run `node scripts/sample-pdfs.mj
 
 `test-maker/` turns a text file of questions into a printable test and answer key, and a
 graded test into a report. See [its README](test-maker/README.md).
+
+### With an AI assistant
+
+The `math-tests` skill is a set of written steps for an AI assistant. Share a photo or PDF
+of a graded test, and it logs every question and makes the report. Ask for practice, and it
+writes questions, then waits for your approval before making the test.
+
+Copy this repo to your computer, open its folder in your assistant, and ask, for example,
+"Log this graded test" or "Make a practice test from what was missed". Your assistant needs
+to read images and run commands on your computer.
+
+| Assistant | Reads the skill from | To ask for it by name |
+|---|---|---|
+| [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/` | `/math-tests` |
+| [GitHub Copilot](https://docs.github.com/en/copilot/concepts/customizations/agent-skills) (CLI, or agent mode in an editor) | `.agents/skills/` or `.claude/skills/` | `/math-tests` |
+| [Codex](https://learn.chatgpt.com/docs/build-skills.md), OpenAI's coding agent (CLI, editor extension, or ChatGPT desktop app) | `.agents/skills/` | `$math-tests`, or `@math-tests` in the ChatGPT app |
+| Anything else that can run commands | | "Follow `.agents/skills/math-tests/SKILL.md`" |
+
+Claude has followed the steps with made-up work. Copilot CLI and Codex CLI both find the
+skill, but nobody has run the steps in them yet. If you do, please open an issue and say how
+it went.
+
+Uploading the skill by itself to a chat website isn't enough, because it uses the test maker
+in this repo. The two copies of the skill must match, and `npm test` checks that they do.
+What you share goes to the company that runs your assistant, so check its privacy settings
+before you share a child's work.
 
 ## How it works
 
