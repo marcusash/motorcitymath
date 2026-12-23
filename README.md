@@ -14,8 +14,8 @@ You need [Node](https://nodejs.org) 22 or later. Nothing goes online.
     npm start
 
 This opens the site at http://localhost:8787 with two made-up children, and prints
-their PINs and the parent password. `npm test` checks sign-in, privacy, the design and the
-test maker.
+their PINs and the parent password. `npm test` checks sign-in, privacy, the design, the
+test maker and the AI skill.
 
 ## Make it yours
 
@@ -51,6 +51,13 @@ made-up scores themselves, edit those files and run `node scripts/sample-pdfs.mj
 
 `test-maker/` turns a text file of questions into a printable test and answer key, and a
 graded test into a report. See [its README](test-maker/README.md).
+
+### With your favorite AI assistant
+
+Share a photo or PDF of a graded test, and your assistant logs every question and makes the
+report. Ask for practice, and it writes questions, then waits for your approval before
+making the test. It follows one page of written steps, which work the same in any assistant.
+[ASSISTANTS.md](ASSISTANTS.md) shows how to set up yours, and has a made-up quiz to try first.
 
 ## How it works
 

@@ -24,6 +24,7 @@ then `### Key` and the answer. Every skill must be listed in `skills.json`.
 | Write | For |
 |---|---|
 | `$x^2$`, `$$...$$` | Equations. Math typed as plain text stops the build. |
+| `\$12` | A dollar amount |
 | `(a) ...` | A part |
 | `[work 4]` | Four lines of space |
 | `[cols 2]` ... `[/cols]` | Side-by-side parts |
@@ -48,6 +49,7 @@ Graphs go in a `graph` block. `given` lines always show, `key` lines only in the
 Copy `example/record.json`. `lost` explains every point not earned, and the points must
 add up. The reasons are `concept` (the idea was wrong), `slip` (a small mistake),
 `incomplete`, `blank` and `unknown`. `fix` is optional and says what to do next time.
+Equations go between dollar signs here too. Write a dollar amount as `\\$12`.
 
 The report shows one test. To show its score on the site, also add it to that child's
 summary files, as the [main README](../README.md) explains.
