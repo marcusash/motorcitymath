@@ -1,0 +1,12 @@
+/* The public front page. Colors and fonts come from the neutral theme. */
+.front{display:grid;gap:18px 28px;align-items:center}
+.front h1{margin:0 0 8px;font-size:32px;color:var(--text);text-wrap:balance}
+.front .lead{margin:0;font-size:17px}
+.small{margin:14px 0 0;color:var(--quiet);font-size:15px}
+.panel .small{margin-bottom:0}
+.small .plain{margin-left:-6px}
+.story{margin-top:28px}
+.story p{margin:0 0 14px;max-width:62ch;font-size:17px;line-height:1.55}
+.story .btn{display:inline-flex}
+.story video{display:block;width:100%;height:auto;aspect-ratio:16/9;margin:0 0 14px;border-radius:var(--corner);background:var(--card)}
+@container (min-width:621px){.front{grid-template-columns:1.15fr 1fr;padding-top:14px}.front h1{font-size:40px}}

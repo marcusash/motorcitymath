@@ -1,0 +1,172 @@
+/* Shared parts for every theme. Colors, fonts, words and pictures come from themes/<id>/. */
+
+/* THE BASE: one light and one dark set of neutrals, the same for every theme. The device's own setting picks. */
+:root{
+  color-scheme:light dark;
+  --page:#F3F4F6; --card:#FFFFFF; --line:#D9DCE3; --text:#1A1D24; --quiet:#5B606B; --focus:#1A1D24;
+  --plate:#ECEEF2; --plate-quiet:#555A65; --trend-line:#454B59;
+  --zone:#FCEBDF; --zone-mark:#9A3F0E; --plate-low:#FBE3D3; --plate-low-edge:#E9BFA2;
+}
+@media (prefers-color-scheme:dark){:root{
+  --page:#111013; --card:#1A191D; --line:#313037; --text:#F5F4F2; --quiet:#ADABB2; --focus:#FFFFFF;
+  --plate:#26252B; --plate-quiet:#BDBBC2; --trend-line:#D3D1D8;
+  --zone:#251D18; --zone-mark:#F0A24F; --plate-low:#2D2219; --plate-low-edge:#5A422C;
+}}
+
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page)}
+.site{min-height:100vh;container-type:inline-size;background:var(--page);color:var(--text);font:500 16px/1.4 var(--body-font)}
+.site svg{display:block}
+.disp{font-family:var(--title-font);font-weight:400;letter-spacing:var(--title-spacing);text-transform:var(--title-case);-webkit-text-stroke:var(--title-heft) currentColor;line-height:1.1}
+.top{--focus:var(--on-banner);background:var(--banner);color:var(--on-banner);border-bottom:4px solid var(--header-line);box-shadow:0 2px 0 var(--header-line-2)}
+.topin{max-width:800px;height:76px;margin:auto;padding:0 20px;display:flex;align-items:center;gap:14px}
+.emb{width:44px;height:44px;flex:none}
+/* A white ring keeps the badge clear of a header in the same color. */
+.emb-badge{width:58px;height:58px;padding:2px;border-radius:50%;background:#FFFFFF}
+.brand{font-size:24px;white-space:nowrap}
+.tag{color:var(--banner-quiet);font-size:14px;line-height:1.3;margin-top:3px}
+.in{max-width:800px;margin:auto;padding:20px 20px 28px}
+
+/* COLOR RULE: theme color goes on the header, the top panel and the main button. Low scores get one warm
+   color. Everything else comes from the base. */
+
+/* top panel: floor, edge, a score block at each end, name in the center circle */
+.hero{position:relative;isolation:isolate;height:244px;display:grid;grid-template-columns:190px 1fr 190px;align-items:center;border-radius:var(--corner);overflow:hidden;border:solid var(--edge);border-width:var(--edge-wide);background:var(--floor);text-align:center}
+.hero::before{content:"";position:absolute;z-index:-2;left:50%;top:0;bottom:0;border-left:2px solid var(--court-line);margin-left:-1px}
+.half{position:relative;height:144px;display:grid;align-content:center;background:var(--paint);color:var(--on-paint);border:2px solid var(--floor-line)}
+.half::after{content:"";position:absolute;z-index:-2;top:50%;left:100%;width:44px;height:88px;margin-top:-44px;border:2px solid var(--court-line);border-left:0;border-radius:0 44px 44px 0}
+.center+.half::after{left:auto;right:100%;border:2px solid var(--court-line);border-right:0;border-radius:44px 0 0 44px}
+.half .n{font-size:32px;line-height:38px;height:38px}
+.half .k{display:flex;justify-content:center;font-weight:600;font-size:15px;line-height:20px}
+.half .p{font-size:14px;color:var(--paint-quiet);line-height:20px;white-space:nowrap}
+.center{position:relative;display:grid;justify-items:center;color:var(--name)}
+.center h1{margin:0;font-weight:400}.center .badge{width:184px;height:184px}
+.badge{position:relative;width:100%;height:100%}
+.badge :is(img,svg){position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.badge text{font-family:var(--title-font);letter-spacing:.02em;text-transform:var(--title-case);fill:var(--name);text-anchor:middle;transform:translateY(var(--name-drop))}
+.course{padding:4px 8px 0;background:var(--floor);font-size:14px;font-weight:600;color:var(--name-quiet);line-height:18px}
+.pc{font-size:.62em;margin-left:.05em}
+
+/* next practice */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--corner)}
+.next{margin-top:10px;padding:12px 18px;display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;min-height:76px}
+.next h2{font:700 19px/1.25 var(--body-font);margin:0}
+.next p{margin:2px 0 0;font-size:15px;color:var(--quiet)}
+.btn{display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 20px;background:var(--accent);color:var(--on-accent);border-radius:var(--corner-button);font-weight:700;font-size:16px;text-decoration:none}
+.btn svg,.pdf svg{width:18px;height:18px;flex:none}
+
+/* every PDF: open on the left, download on the right. pdf-main is the large size, with words */
+.pdf{display:inline-grid;grid-template-columns:1fr auto;border:1px solid var(--line);border-radius:var(--corner-button);overflow:hidden}
+.pdf a{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 13px;color:var(--text);font-weight:700;font-size:15px;white-space:nowrap;text-decoration:none}
+.pdf .save{border-left:1px solid var(--line)}
+.pdf a:hover{background:var(--plate)}
+.site .pdf a:focus-visible{outline-offset:-4px}
+.pdf-main{border:0;overflow:visible;gap:10px}
+.pdf-main a{min-height:48px;padding:0 18px;gap:9px;font-size:16px;border-radius:var(--corner-button)}
+.pdf-main .open,.pdf-main .open:hover{background:var(--accent);color:var(--on-accent)}.pdf-main .open:hover{filter:brightness(1.1)}
+.pdf-main .save{border:1px solid var(--quiet)}
+.site .pdf-main a:focus-visible{outline-offset:2px}
+.pdfs{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+
+/* honors: only the ones earned, side by side */
+.honors{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;margin-top:10px;padding:12px 0;text-align:center}
+.honors>div{padding:0 4px}.honors>div+div{border-left:1px solid var(--line)}
+.honors span{display:block;font-size:14px;line-height:19px;font-weight:600;color:var(--quiet)}
+.honors strong{display:block;font-size:20px;line-height:27px}
+
+/* section titles */
+.sh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:26px 0 8px;height:28px}
+.sh h2{margin:0;font-size:22px;white-space:nowrap}
+.sh span{color:var(--quiet);font-size:14px;white-space:nowrap}
+.chartbox{padding:14px 16px 10px}
+.legend{display:flex;gap:18px;font-size:14px;line-height:20px}
+.kind{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.kind svg{width:14px;height:14px;flex:none}
+.note{display:none;margin:4px 0 0;font-size:14px;color:var(--quiet);text-align:right}
+/* Three drawings of the chart: 6, 8 or 10 results. Only one shows. */
+.plot{position:relative;display:none}
+.plot-narrow{aspect-ratio:310/262}.plot-medium{aspect-ratio:436/262}.plot-wide{aspect-ratio:640/262}
+.low-zone{position:absolute;top:52.67%;right:0;height:29.01%;background:var(--zone)}
+.plot-narrow .low-zone{left:7.1%}.plot-medium .low-zone{left:5.05%}.plot-wide .low-zone{left:3.44%}
+.chart{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.chart path{fill:none}
+.chart text{fill:var(--text);font-size:14px;font-weight:600;text-anchor:middle}
+.chart .grid{stroke:var(--quiet);stroke-opacity:.5;stroke-dasharray:3 6}
+.chart .letter{fill:var(--quiet);font-size:15px;font-weight:700;text-anchor:start}
+.chart .zone-name{fill:var(--zone-mark);font:700 15px var(--body-font);text-anchor:start}
+.chart .line{stroke:var(--trend-line);stroke-width:3;stroke-linecap:round}.chart .line.low{stroke:var(--zone-mark);stroke-dasharray:7 6}
+.chart .mark{fill:var(--card);stroke:var(--trend-line);stroke-width:2.5}.chart .mark.low{stroke:var(--zone-mark)}
+.chart .value{font-weight:700;stroke:var(--card);stroke-width:5;stroke-linejoin:round;paint-order:stroke}.chart .value.low{fill:var(--zone-mark);stroke:none}
+.chart .when{fill:var(--quiet);font-size:13px;font-weight:500}
+@container (max-width:490px){.plot-narrow,.note-narrow{display:block}}
+@container (min-width:490.01px) and (max-width:700px){.plot-medium,.note-medium{display:block}}
+@container (min-width:700.01px){.plot-wide,.note-wide{display:block}}
+
+/* THE RESULT CARD: score plate | title + facts + status | PDFs */
+.list{display:grid;gap:10px;list-style:none;margin:0;padding:0}
+.res{display:grid;grid-template-columns:124px 1fr 290px;align-items:center;column-gap:18px;min-height:96px;padding:7px 12px 7px 7px}
+.plate{align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:72px;border-radius:var(--corner-plate);background:var(--plate);color:var(--text)}
+.res.low .plate{background:var(--plate-low);color:var(--zone-mark);box-shadow:inset 0 0 0 1px var(--plate-low-edge)}
+.plate .n{font-size:32px;line-height:36px;height:36px;white-space:nowrap}
+.plate .p{font-size:14px;line-height:18px;font-weight:600;color:var(--plate-quiet);font-variant-numeric:tabular-nums}
+.res h3{font:700 18px/1.25 var(--body-font);margin:0 0 4px;text-wrap:pretty;overflow-wrap:break-word}
+.facts{display:flex;flex-wrap:wrap;gap:0 14px;font-size:15px;line-height:22px;color:var(--quiet)}
+.st{font-weight:700;font-size:15px;line-height:20px}
+.st.a{color:var(--text)}.st.b{color:var(--quiet)}.st.w{color:var(--zone-mark)}
+.btn:hover{filter:brightness(1.1)}
+.site a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.foot{text-align:center;color:var(--quiet);font-size:14px;padding:26px 0 0}
+
+/* phone: the same card, same order; the PDFs drop to a second line */
+@container (max-width:620px){
+ .topin,.in{padding-left:16px;padding-right:16px}
+ .next{padding:14px;grid-template-columns:1fr}.next .pdf{display:grid;grid-column:1/-1;grid-template-columns:1.2fr 1fr;margin-top:8px}.pdf-main a{padding:0 6px;gap:7px}
+ .hero{height:354px;grid-template-columns:200px;grid-template-rows:auto 1fr auto;justify-content:center;border-width:var(--edge-tall)}
+ .hero::before{left:0;right:0;top:50%;bottom:auto;border-left:0;border-top:2px solid var(--court-line);margin:-1px 0 0}
+ .half{height:90px}.half .n{font-size:28px;line-height:32px;height:32px}
+ .half::after{display:none}
+ .center{align-self:center}.center .badge{width:134px;height:134px}
+ .no-badge{height:auto;grid-template:auto auto/1fr 1fr;gap:12px 8px;padding:14px 8px 8px}
+ .no-badge .half{height:110px}.no-badge .half .p span{display:block}
+ .no-badge .center{grid-area:1/1/2/3}
+ .no-badge .badge{height:50px}.no-badge .badge svg{top:-42px;height:134px}
+ .honors span{font-size:13px}.honors strong{font-size:18px}
+ .chartbox{padding:12px 10px 8px}
+ .res{grid-template-columns:106px 1fr;gap:8px 13px;padding:7px}
+ .plate{min-height:88px}.plate .n{font-size:28px}
+ .res h3{font-size:17px}.facts{font-size:14px}
+ .pdfs{grid-column:1/-1;justify-content:flex-start}.pdfs .pdf{flex:1 1 130px;min-width:max-content}
+ .legend{gap:14px}
+}
+
+@container (max-width:340px){.next .pdf{grid-template-columns:1fr}}
+
+.empty{margin:0;padding:22px;color:var(--quiet)}
+.none{color:var(--quiet);font-size:15px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* sign-in page and forms */
+.panel{padding:22px}
+.lead{font-size:18px;margin:0 0 14px;max-width:60ch}
+.panel h1,.panel h2{margin:0 0 10px;color:var(--text)}.panel h1{font-size:32px}.panel h2{font-size:24px}
+.welcome{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.field{display:block;margin:0 0 14px}
+.field span{display:block;font-weight:600;margin-bottom:6px}
+.field input,.field select{width:100%;min-height:48px;padding:8px 12px;font:600 18px var(--body-font);color:var(--text);background:var(--card);border:2px solid var(--quiet);border-radius:var(--corner-button)}
+.field .pin{font-size:26px;letter-spacing:.35em;text-align:center}
+.field [aria-invalid=true]{border-color:var(--zone-mark)}
+.site :is(input,select,button):focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.message{margin:0 0 14px;padding:10px 12px;border:1px solid var(--zone-mark);border-radius:var(--corner-button);color:var(--zone-mark);font-weight:600}
+button.btn{width:100%;border:0;font-family:inherit;cursor:pointer}
+.bar .plain{color:var(--on-banner)}
+.bar{margin-left:auto;white-space:nowrap;flex:none}
+@container (max-width:420px){.topin{gap:10px}.emb{width:36px;height:36px}.emb-badge{width:52px;height:52px}.brand{font-size:19px}}
+.plain{min-height:44px;display:inline-flex;align-items:center;padding:0 6px;background:none;border:0;color:var(--text);font:700 15px var(--body-font);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+
+/* page links and the parent's forms */
+.links{display:flex;flex-wrap:wrap;gap:0 14px;margin:0 0 10px}
+.links [aria-current=page]{color:var(--text);text-decoration:none}
+.panels{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.panel p{margin:0 0 10px}
+.bar form{display:inline}
+.panel :is(.btn,form)+p{margin-top:12px}

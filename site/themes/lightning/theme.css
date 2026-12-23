@@ -1,0 +1,41 @@
+@font-face{font-family:"Bangers";src:url(fonts/bangers-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Nunito";src:url(fonts/nunito-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Nunito";src:url(fonts/nunito-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Nunito";src:url(fonts/nunito-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+
+:root{
+  /* Header */
+  --banner: #2A1F4A;
+  --on-banner: #FFD84D;
+  --banner-quiet: #CFC6E6;
+  --header-line: #FFD84D;
+  --header-line-2: transparent;
+  /* Main button */
+  --accent: #FFD84D;
+  --on-accent: #1C1433;
+  /* Top panel: floor, edge band, two score blocks, center circle and name */
+  --floor: #2A1F4A;
+  --floor-line: #5B4B8A;
+  --court-line: transparent;
+  --edge: #2A1F4A;
+  --edge-wide: 0px;
+  --edge-tall: 0px;
+  --paint: #1C1433;
+  --on-paint: #FFFFFF;
+  --paint-quiet: #CFC6E6;
+  --name: #1C1433;
+  --name-drop: 7%;
+  --name-quiet: #CFC6E6;
+  /* Lettering and corners */
+  --title-font: Bangers, Impact, sans-serif;
+  --body-font: Nunito, 'Trebuchet MS', sans-serif;
+  --title-case: uppercase;
+  --title-spacing: .045em;
+  --title-heft: 0px;
+  --corner: 12px;
+  --corner-plate: 7px;
+  --corner-button: 8px;
+}
+
+/* Pictures. Written as rules, not tokens, so their paths start from this folder. */
+.low-zone{background:url(zone-edge.svg) left top repeat-x,var(--zone)}

@@ -1,0 +1,38 @@
+@font-face{font-family:"Lexend";src:url(fonts/lexend-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Lexend";src:url(fonts/lexend-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Lexend";src:url(fonts/lexend-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Lexend";src:url(fonts/lexend-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+
+:root{
+  /* Header */
+  --banner: var(--card);
+  --on-banner: var(--text);
+  --banner-quiet: var(--quiet);
+  --header-line: #0F766E;
+  --header-line-2: transparent;
+  /* Main button */
+  --accent: #0F766E;
+  --on-accent: #FFFFFF;
+  /* Top panel: floor, edge band, two score blocks, center circle and name */
+  --floor: var(--card);
+  --floor-line: transparent;
+  --court-line: transparent;
+  --edge: transparent;
+  --edge-wide: 0px;
+  --edge-tall: 0px;
+  --paint: var(--plate);
+  --on-paint: var(--text);
+  --paint-quiet: var(--plate-quiet);
+  --name: var(--text);
+  --name-drop: 0%;
+  --name-quiet: var(--quiet);
+  /* Lettering and corners */
+  --title-font: Lexend, sans-serif;
+  --body-font: Lexend, sans-serif;
+  --title-case: none;
+  --title-spacing: 0em;
+  --title-heft: .02em;
+  --corner: 10px;
+  --corner-plate: 6px;
+  --corner-button: 8px;
+}

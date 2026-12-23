@@ -1,0 +1,2 @@
+# Copy to .dev.vars to run the site on your own computer. Made-up values only.
+PARENT_PASSWORD=local-only-password

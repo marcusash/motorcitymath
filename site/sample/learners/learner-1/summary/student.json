@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "learnerId": "learner-1",
+  "generatedAt": "2026-12-12T00:00:00Z",
+  "upNext": {
+    "title": "Practice 5 is ready",
+    "detail": "14 questions",
+    "pdf": "practice-5-test"
+  },
+  "terms": [
+    {
+      "id": "2026-fall",
+      "label": "Fall 2026",
+      "course": "Geometry",
+      "results": [
+        {
+          "id": "quiz-1",
+          "shortLabel": "Quiz 1",
+          "title": "Lines and Angles Quiz",
+          "date": "2026-09-18",
+          "dateKind": "taken",
+          "kind": "teacher",
+          "earned": 41,
+          "possible": 50,
+          "percent": 82,
+          "reportPdf": "quiz-1-report",
+          "testPdf": null
+        },
+        {
+          "id": "practice-1",
+          "shortLabel": "Prac 1",
+          "title": "Parallel Lines Practice",
+          "date": "2026-10-02",
+          "dateKind": "reviewed",
+          "kind": "practice",
+          "earned": 45,
+          "possible": 50,
+          "percent": 90,
+          "reportPdf": "practice-1-report",
+          "testPdf": "practice-1-test"
+        },
+        {
+          "id": "practice-2",
+          "shortLabel": "Prac 2",
+          "title": "Triangle Congruence Practice",
+          "date": "2026-10-14",
+          "dateKind": "reviewed",
+          "kind": "practice",
+          "earned": 52,
+          "possible": 60,
+          "percent": 86.66666666666667,
+          "reportPdf": "practice-2-report",
+          "testPdf": "practice-2-test"
+        },
+        {
+          "id": "test-1",
+          "shortLabel": "Test 1",
+          "title": "Test 1: Angles and Triangles",
+          "date": "2026-10-23",
+          "dateKind": "taken",
+          "kind": "teacher",
+          "earned": 43,
+          "possible": 58,
+          "percent": 74.13793103448276,
+          "reportPdf": "test-1-report",
+          "testPdf": null
+        },
+        {
+          "id": "quiz-2",
+          "shortLabel": "Quiz 2",
+          "title": "Similarity Quiz",
+          "date": "2026-11-05",
+          "dateKind": "taken",
+          "kind": "teacher",
+          "earned": 29,
+          "possible": 48,
+          "percent": 60.416666666666664,
+          "reportPdf": "quiz-2-report",
+          "testPdf": null
+        },
+        {
+          "id": "practice-3",
+          "shortLabel": "Prac 3",
+          "title": "Right Triangle Practice",
+          "date": "2026-11-13",
+          "dateKind": "reviewed",
+          "kind": "practice",
+          "earned": 35.5,
+          "possible": 46,
+          "percent": 77.17391304347827,
+          "reportPdf": "practice-3-report",
+          "testPdf": "practice-3-test"
+        },
+        {
+          "id": "practice-4",
+          "shortLabel": "Prac 4",
+          "title": "Circles Full Practice",
+          "date": "2026-12-02",
+          "dateKind": "reviewed",
+          "kind": "practice",
+          "earned": 62,
+          "possible": 69,
+          "percent": 89.85507246376811,
+          "reportPdf": "practice-4-report",
+          "testPdf": "practice-4-test"
+        },
+        {
+          "id": "test-2",
+          "shortLabel": "Test 2",
+          "title": "Test 2: Circles",
+          "date": "2026-12-11",
+          "dateKind": "taken",
+          "kind": "teacher",
+          "earned": 61,
+          "possible": 64,
+          "percent": 95.3125,
+          "reportPdf": "test-2-report",
+          "testPdf": null
+        }
+      ],
+      "totals": {
+        "teacher": {
+          "count": 4,
+          "earned": 174,
+          "possible": 220,
+          "percent": 79.0909090909091,
+          "bestPercent": 95.3125,
+          "bestResultId": "test-2"
+        },
+        "practice": {
+          "count": 4,
+          "earned": 194.5,
+          "possible": 225,
+          "percent": 86.44444444444444,
+          "bestPercent": 90,
+          "bestResultId": "practice-1"
+        }
+      }
+    }
+  ]
+}

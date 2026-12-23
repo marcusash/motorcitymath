@@ -1,0 +1,41 @@
+@font-face{font-family:"Barlow Title";src:url(fonts/barlow-latin-700-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Barlow";src:url(fonts/barlow-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Barlow";src:url(fonts/barlow-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Barlow";src:url(fonts/barlow-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+
+:root{
+  /* Header */
+  --banner: #134E5E;
+  --on-banner: #FFFFFF;
+  --banner-quiet: #D5E8EC;
+  --header-line: #E07A1F;
+  --header-line-2: #FFFFFF;
+  /* Main button */
+  --accent: #134E5E;
+  --on-accent: #FFFFFF;
+  /* Top panel: floor, edge band, two score blocks, center circle and name */
+  --floor: #EBD3A6;
+  --floor-line: #FFFFFF;
+  --court-line: #FFFFFF;
+  --edge: #E07A1F;
+  --edge-wide: 5px;
+  --edge-tall: 5px 0;
+  --paint: #134E5E;
+  --on-paint: #FFFFFF;
+  --paint-quiet: #D5E8EC;
+  --name: #FFFFFF;
+  --name-drop: 0%;
+  --name-quiet: #3F4252;
+  /* Lettering and corners */
+  --title-font: 'Barlow Title', 'Arial Narrow', sans-serif;
+  --body-font: Barlow, 'Arial Narrow', sans-serif;
+  --title-case: uppercase;
+  --title-spacing: .02em;
+  --title-heft: 0px;
+  --corner: 8px;
+  --corner-plate: 4px;
+  --corner-button: 6px;
+}
+
+/* Pictures. Written as rules, not tokens, so their paths start from this folder. */
+.low-zone{background:url(zone-edge.svg) left top repeat-x,var(--zone)}

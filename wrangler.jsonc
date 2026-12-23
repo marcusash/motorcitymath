@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "math-practice",
+  "main": "src/worker.mjs",
+  "compatibility_date": "2026-12-01",
+
+  // Deploying gives you a free workers.dev address. To use your own domain, add it here:
+  // "routes": [{ "pattern": "example.com", "custom_domain": true }],
+  "workers_dev": true,
+  "preview_urls": false,
+
+  // The Worker runs before every file, so nothing in site/ is public by default.
+  "assets": { "directory": "./site", "binding": "ASSETS", "run_worker_first": true, "html_handling": "none" },
+
+  // Without a RECORDS binding the site shows the made-up scores in site/sample/.
+  // To use your own, deploy a second, private Worker that returns the files (see README.md), then add:
+  // "services": [{ "binding": "RECORDS", "service": "your-records-worker" }],
+
+  "durable_objects": { "bindings": [{ "name": "GATE", "class_name": "Gate" }] },
+  "exports": { "Gate": { "type": "durable-object", "storage": "sqlite" } }
+
+  // One secret, set in Cloudflare and never in this repo: PARENT_PASSWORD
+}
