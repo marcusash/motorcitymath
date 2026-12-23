@@ -1,0 +1,63 @@
+{
+  "title": "Rational Expressions Quiz",
+  "course": "Algebra 2",
+  "kind": "teacher",
+  "date": "2026-11-05",
+  "dateKind": "taken",
+  "opening": "You added fractions with different bottoms in question 2 and got every step. The big one to practice is question 1: you can only cancel things that are multiplied. Then watch the minus sign in question 3.",
+  "parents": {
+    "summary": "This was 6 out of 12, or 50%. Adding fractions went perfectly. Four of the six lost points came from one idea, which is when you're allowed to cancel. The other two came from a minus sign.",
+    "help": [
+      {
+        "title": "When can you cancel? (question 1)",
+        "text": "Write 2 + 3 over 2 + 5. Ask, \"Can you cross out the 2s?\" Listen for \"no, because they're added.\" If you hear yes, work out both together. Crossing out gives 3 over 5. The real answer is 5 over 7."
+      },
+      {
+        "title": "Share the minus sign (question 3)",
+        "text": "Ask, \"You have 10 dollars and take away a 3 dollar snack and a 1 dollar drink. Do you add the 1 back?\" Listen for \"no, you take away both.\" The minus sign in question 3 takes away both parts too."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "number": "1",
+      "title": "Simplify a fraction",
+      "skill": "rational-expressions",
+      "earned": 0,
+      "possible": 4,
+      "lost": [
+        {
+          "reason": "concept",
+          "points": 4,
+          "note": "You crossed out $x^2$ on the top and bottom. But it's added to the rest, not multiplied, so it can't cancel.",
+          "fix": "Factor first, then cancel what matches: $\\dfrac{(x+2)(x+4)}{(x-4)(x+4)}=\\dfrac{x+2}{x-4}$.",
+          "work": { "image": "page-1.png", "box": [0.03, 0.2, 0.76, 0.51] }
+        }
+      ]
+    },
+    {
+      "number": "2",
+      "title": "Add fractions with different bottoms",
+      "skill": "rational-expressions",
+      "earned": 4,
+      "possible": 4,
+      "lost": []
+    },
+    {
+      "number": "3",
+      "title": "Subtract fractions",
+      "skill": "rational-expressions",
+      "earned": 2,
+      "possible": 4,
+      "lost": [
+        {
+          "reason": "slip",
+          "points": 2,
+          "note": "Subtracting the tops was right. But the minus sign only reached the $x$, and the 1 stayed positive.",
+          "fix": "Put parentheses around what you subtract: $5-(x+1)=5-x-1=4-x$. The answer is $\\dfrac{4-x}{x-2}$.",
+          "work": { "image": "page-1.png", "box": [0.03, 0.77, 0.83, 0.95] }
+        }
+      ]
+    }
+  ]
+}

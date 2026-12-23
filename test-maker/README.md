@@ -46,10 +46,34 @@ Graphs go in a `graph` block. `given` lines always show, `key` lines only in the
 
 ## Recording a graded test
 
-Copy `example/record.json`. `lost` explains every point not earned, and the points must
-add up. The reasons are `concept` (the idea was wrong), `slip` (a small mistake),
-`incomplete`, `blank` and `unknown`. `fix` is optional and says what to do next time.
+Copy `example/record.json`, and save a picture of each page beside it. There are two more
+examples, in `example/fractions/` and `example/rational-expressions/`.
+
+| Field | What it holds |
+|---|---|
+| `opening` | A few sentences to the child, at the top of the report |
+| `goal` | Optional. The grade the child is aiming for, and the percent it takes if you know it. Ask, never guess. |
+| `parents` | The last page: a `summary`, and one to three `help` entries with a `title` and `text` |
+| `questions` | `number`, `title`, `skill`, `earned`, `possible` and `lost` |
+
+`lost` explains every point not earned, and the points must add up. Each entry has:
+
+- `reason`: `concept` (the idea was wrong), `slip` (a small mistake), `incomplete`,
+  `blank`, or `unknown` (the paper does not show why)
+- `points`
+- `note`: what happened
+- `fix`: what to do next time, with the right answer
+- `work`: the picture of that answer, such as
+  `{ "image": "page-1.png", "box": [0.05, 0.43, 1, 0.66] }`. The image is a PNG or JPEG
+  beside the record. The box is its left, top, right and bottom edges, as parts of the
+  image from 0 to 1. Only that piece goes into the PDF. Use `null` when no picture shows it.
+
 Equations go between dollar signs here too. Write a dollar amount as `\\$12`.
+
+Every report has the same layout: the score, the opening, a table of questions, "What to
+fix" with each answer beside its explanation, and a last page for parents. The report
+stops if something is missing, runs long or uses grader words. The
+[math-tests skill](../.agents/skills/math-tests/SKILL.md) says how to write the words.
 
 The report shows one test. To show its score on the site, also add it to that child's
 summary files, as the [main README](../README.md) explains.

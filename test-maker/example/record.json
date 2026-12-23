@@ -1,15 +1,96 @@
 {
-  "title": "Similarity Quiz", "course": "Geometry",
-  "kind": "teacher", "date": "2026-11-05", "dateKind": "taken",
+  "title": "Similarity Quiz",
+  "course": "Geometry",
+  "kind": "teacher",
+  "date": "2026-11-05",
+  "dateKind": "taken",
+  "goal": { "grade": "A", "percent": 90 },
+  "opening": "You explained question 1 perfectly: every side is 2 times as long, so the triangles are similar. This score is well short of an A. Two things will close most of that gap: matching up the right sides (question 4) and finishing what you set up (question 5).",
+  "parents": {
+    "summary": "This was 29 out of 48, or 60%, and an A takes 90%. Alex sets up these problems well. Most of the lost points came from pairing the wrong sides and from stopping before the answer.",
+    "help": [
+      {
+        "title": "Match the sides (question 4)",
+        "text": "Point to the two triangles and ask, \"Which side of the big one goes with the side marked 6?\" Listen for \"the side marked x, because both go straight up.\" If it doesn't come, have Alex trace each short upright side with a finger."
+      },
+      {
+        "title": "Finish the flagpole (question 5)",
+        "text": "Ask, \"The 6-foot sign has a 4-foot shadow. How many times as tall as its shadow is it?\" Listen for \"one and a half times.\" Then ask about the flagpole, with its 14-foot shadow. Listen for \"21 feet.\""
+      }
+    ]
+  },
   "questions": [
-    { "number": "1", "title": "Are the triangles similar?", "skill": "similarity", "earned": 8, "possible": 8, "lost": [] },
-    { "number": "2", "title": "Find the missing side", "skill": "similarity", "earned": 6, "possible": 10,
-      "lost": [{ "reason": "slip", "points": 4, "note": "The proportion was right. $60\\div4$ is 15, not 24.", "fix": "Put the answer back into the proportion to check it." }] },
-    { "number": "3", "title": "Scale factor", "skill": "scale-factor", "earned": 5, "possible": 8,
-      "lost": [{ "reason": "concept", "points": 3, "note": "The scale factor was upside down.", "fix": "Write new over old. A smaller copy has a scale factor below 1." }] },
-    { "number": "4", "title": "Similar right triangles", "skill": "right-triangles", "earned": 4, "possible": 10,
-      "lost": [{ "reason": "concept", "points": 6, "note": "The matching sides were paired in the wrong order.", "fix": "Mark the equal angles first, then match the sides across from them." }] },
-    { "number": "5", "title": "Height from a shadow", "skill": "similarity", "earned": 6, "possible": 12,
-      "lost": [{ "reason": "incomplete", "points": 6, "note": "The proportion was set up but not solved.", "fix": "Finish by solving for the height, with units." }] }
+    {
+      "number": "1",
+      "title": "Decide if two triangles are similar",
+      "skill": "similarity",
+      "earned": 8,
+      "possible": 8,
+      "lost": []
+    },
+    {
+      "number": "2",
+      "title": "Find a missing side",
+      "skill": "similarity",
+      "earned": 6,
+      "possible": 10,
+      "lost": [
+        {
+          "reason": "slip",
+          "points": 4,
+          "note": "Your proportion was right, and so was $4x=60$. Then $60\\div4$ became 24. It's 15.",
+          "fix": "Put your answer back in to check it: $4\\times24$ is 96, not 60. But $4\\times15=60$, so $x=15$.",
+          "work": { "image": "page-1.png", "box": [0.05, 0.435, 1, 0.655] }
+        }
+      ]
+    },
+    {
+      "number": "3",
+      "title": "Find a scale factor",
+      "skill": "scale-factor",
+      "earned": 5,
+      "possible": 8,
+      "lost": [
+        {
+          "reason": "concept",
+          "points": 3,
+          "note": "You used the right two numbers and simplified them. They were upside down, so your answer makes the copy bigger.",
+          "fix": "Write new over old: $\\dfrac{9}{12}=\\dfrac{3}{4}$. Then check it with your eyes. The copy shrank, so the scale factor has to be less than 1.",
+          "work": { "image": "page-1.png", "box": [0.05, 0.69, 0.95, 0.83] }
+        }
+      ]
+    },
+    {
+      "number": "4",
+      "title": "Match the sides of similar triangles",
+      "skill": "right-triangles",
+      "earned": 4,
+      "possible": 10,
+      "lost": [
+        {
+          "reason": "concept",
+          "points": 6,
+          "note": "You knew to write a proportion. But 6 and 12 don't match: one side goes up and the other goes across.",
+          "fix": "Pair the sides that sit in the same spot, like shoes. Up goes with up, and across goes with across: $\\dfrac{6}{x}=\\dfrac{9}{12}$, so $x=8$.",
+          "work": { "image": "page-2.png", "box": [0.05, 0.105, 1, 0.4] }
+        }
+      ]
+    },
+    {
+      "number": "5",
+      "title": "Use shadows to find a height",
+      "skill": "similarity",
+      "earned": 6,
+      "possible": 12,
+      "lost": [
+        {
+          "reason": "incomplete",
+          "points": 6,
+          "note": "This is the hard part, and you got it: $\\dfrac{6}{4}=\\dfrac{h}{14}$ is exactly right. It just stops there.",
+          "fix": "Get $h$ by itself. Multiply both sides by 14: $h=\\dfrac{6}{4}\\times14=21$. The flagpole is 21 feet tall. Ask yourself, \"Did I answer the question?\"",
+          "work": { "image": "page-2.png", "box": [0.05, 0.505, 1, 0.67] }
+        }
+      ]
+    }
   ]
 }

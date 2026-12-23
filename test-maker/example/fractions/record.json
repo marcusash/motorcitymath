@@ -1,0 +1,95 @@
+{
+  "title": "Fractions Quiz",
+  "course": "Pre-Algebra",
+  "kind": "teacher",
+  "date": "2026-11-05",
+  "dateKind": "taken",
+  "opening": "You multiplied and simplified question 1 perfectly. The two things to practice are adding fractions with different bottoms (question 2) and flipping the second fraction when you divide (question 3). Together they cost 11 of the 19 points.",
+  "parents": {
+    "summary": "This was 29 out of 48, or 60%. Multiplying fractions is solid. Most of the lost points came from the steps for adding and dividing, and a few from small mistakes and an unfinished answer.",
+    "help": [
+      {
+        "title": "Add fractions with pizza (question 2)",
+        "text": "Ask, \"You eat half a pizza and I eat a third. Did we eat more than half?\" Listen for \"yes.\" Then say, \"So can the answer be two fifths?\" Two fifths is less than half. If Riley is stuck, draw a pizza cut in 6 slices: 3 slices and 2 slices make 5."
+      },
+      {
+        "title": "Divide with a measuring cup (question 3)",
+        "text": "Ask, \"How many half cups fit in three quarters of a cup?\" Listen for \"one and a half.\" If it doesn't come, pour it out with water. One half cup fits, and the quarter cup left over is half of another."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "number": "1",
+      "title": "Multiply fractions",
+      "skill": "fractions",
+      "earned": 8,
+      "possible": 8,
+      "lost": []
+    },
+    {
+      "number": "2",
+      "title": "Add fractions with different bottoms",
+      "skill": "fractions",
+      "earned": 4,
+      "possible": 10,
+      "lost": [
+        {
+          "reason": "concept",
+          "points": 6,
+          "note": "You added the tops and then the bottoms. But halves and thirds are different-size pieces, so you can't count them together yet.",
+          "fix": "Cut them into the same size first. A half is $\\dfrac{3}{6}$ and a third is $\\dfrac{2}{6}$, so together they make $\\dfrac{5}{6}$.",
+          "work": { "image": "page-1.png", "box": [0.05, 0.36, 1, 0.47] }
+        }
+      ]
+    },
+    {
+      "number": "3",
+      "title": "Divide fractions",
+      "skill": "fractions",
+      "earned": 5,
+      "possible": 10,
+      "lost": [
+        {
+          "reason": "concept",
+          "points": 5,
+          "note": "You changed dividing to multiplying, which is right. The $\\dfrac{1}{2}$ needed to flip at the same time.",
+          "fix": "Change the sign and flip the second fraction together: $\\dfrac{3}{4}\\times\\dfrac{2}{1}=\\dfrac{6}{4}=\\dfrac{3}{2}$. If only one of them changed, you're not done.",
+          "work": { "image": "page-1.png", "box": [0.05, 0.515, 1, 0.625] }
+        }
+      ]
+    },
+    {
+      "number": "4",
+      "title": "Subtract fractions with different bottoms",
+      "skill": "fractions",
+      "earned": 7,
+      "possible": 10,
+      "lost": [
+        {
+          "reason": "slip",
+          "points": 3,
+          "note": "You got both fractions into twelfths, which is the hard part. Then $10-3$ became 8.",
+          "fix": "It's 7, so the answer is $\\dfrac{7}{12}$. Add back to check: $7+3=10$.",
+          "work": { "image": "page-1.png", "box": [0.05, 0.67, 1, 0.78] }
+        }
+      ]
+    },
+    {
+      "number": "5",
+      "title": "Solve a recipe problem",
+      "skill": "fractions",
+      "earned": 5,
+      "possible": 10,
+      "lost": [
+        {
+          "reason": "incomplete",
+          "points": 5,
+          "note": "Multiplying by 3 was the right plan, and $\\dfrac{9}{4}$ is correct. The question asked for a mixed number.",
+          "fix": "See how many whole cups are in $\\dfrac{9}{4}$. Four quarters make a cup, so that's 2 cups with $\\dfrac{1}{4}$ left: $2\\dfrac{1}{4}$ cups. Circle what the question asks for before you start.",
+          "work": { "image": "page-1.png", "box": [0.05, 0.815, 1, 0.96] }
+        }
+      ]
+    }
+  ]
+}

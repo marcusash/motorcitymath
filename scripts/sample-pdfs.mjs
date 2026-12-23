@@ -1,6 +1,12 @@
-// Writes a one-page PDF for every made-up test, report and answer key in site/sample/.
+// Writes a PDF for every made-up test, report and answer key in site/sample/. Quiz 2's report is a
+// real one, made from test-maker/example/. The others are one page with a title.
 // Run it after changing the made-up results: node scripts/sample-pdfs.mjs
-import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
+import { copyFile, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+
+const testMaker = new URL('../test-maker/', import.meta.url);
+const QUIZ_2 = { 'learner-1': 'example/', 'learner-2': 'example/fractions/' };
 
 for (const id of ['learner-1', 'learner-2']) {
   const folder = new URL(`../site/sample/learners/${id}/`, import.meta.url);
@@ -16,6 +22,9 @@ for (const id of ['learner-1', 'learner-2']) {
     await mkdir(new URL(`pdf/${audience}/`, folder), { recursive: true });
     await writeFile(new URL(`pdf/${audience}/${pdfId}.pdf`, folder), samplePdf(title));
   }
+  const example = new URL(QUIZ_2[id], testMaker);
+  execFileSync(process.execPath, [fileURLToPath(new URL('report.mjs', testMaker)), fileURLToPath(new URL('record.json', example))]);
+  await copyFile(new URL('report.pdf', example), new URL('pdf/student/quiz-2-report.pdf', folder));
 }
 
 /** One page with a line of text, enough to show that the right PDF opens. */
