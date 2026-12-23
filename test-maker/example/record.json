@@ -1,0 +1,15 @@
+{
+  "title": "Similarity Quiz", "course": "Geometry",
+  "kind": "teacher", "date": "2026-11-05", "dateKind": "taken",
+  "questions": [
+    { "number": "1", "title": "Are the triangles similar?", "skill": "similarity", "earned": 8, "possible": 8, "lost": [] },
+    { "number": "2", "title": "Find the missing side", "skill": "similarity", "earned": 6, "possible": 10,
+      "lost": [{ "reason": "slip", "points": 4, "note": "The proportion was right. $60\\div4$ is 15, not 24.", "fix": "Put the answer back into the proportion to check it." }] },
+    { "number": "3", "title": "Scale factor", "skill": "scale-factor", "earned": 5, "possible": 8,
+      "lost": [{ "reason": "concept", "points": 3, "note": "The scale factor was upside down.", "fix": "Write new over old. A smaller copy has a scale factor below 1." }] },
+    { "number": "4", "title": "Similar right triangles", "skill": "right-triangles", "earned": 4, "possible": 10,
+      "lost": [{ "reason": "concept", "points": 6, "note": "The matching sides were paired in the wrong order.", "fix": "Mark the equal angles first, then match the sides across from them." }] },
+    { "number": "5", "title": "Height from a shadow", "skill": "similarity", "earned": 6, "possible": 12,
+      "lost": [{ "reason": "incomplete", "points": 6, "note": "The proportion was set up but not solved.", "fix": "Finish by solving for the height, with units." }] }
+  ]
+}

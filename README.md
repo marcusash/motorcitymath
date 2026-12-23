@@ -14,7 +14,8 @@ You need [Node](https://nodejs.org) 22 or later. Nothing goes online.
     npm start
 
 This opens the site at http://localhost:8787 with two made-up children, and prints
-their PINs and the parent password. `npm test` checks sign-in, privacy and the design.
+their PINs and the parent password. `npm test` checks sign-in, privacy, the design and the
+test maker.
 
 ## Make it yours
 
@@ -45,6 +46,11 @@ you add them on the site:
 
 Copy the shape of the files in `site/sample/`, with the newest term first. To change the
 made-up scores themselves, edit those files and run `node scripts/sample-pdfs.mjs`.
+
+## Make tests
+
+`test-maker/` turns a text file of questions into a printable test and answer key, and a
+graded test into a report. See [its README](test-maker/README.md).
 
 ## How it works
 
