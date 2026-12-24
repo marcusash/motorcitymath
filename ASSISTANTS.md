@@ -1,93 +1,78 @@
-# Use your favorite AI assistant
+# Turn a graded test into practice
 
-There are three pieces, and only the first one is AI:
+You need photos of the test and any AI chat that can read pictures, such as ChatGPT, Claude,
+Gemini or Copilot. There is nothing to install.
 
-- **Your assistant** reads the test and writes new questions. Pick any one you like.
-- **The steps** tell it what to do, and when to stop and ask you. They are one page of plain
-  text: [`.agents/skills/math-tests/SKILL.md`](.agents/skills/math-tests/SKILL.md).
-- **The test maker** adds up scores and makes the PDFs. It is ordinary code, so the PDFs
-  look the same with every assistant.
+1. Start a new chat and add a photo of every page.
+2. Paste this message and send it.
 
-## Set it up
+```
+I'm a parent. These are photos of my child's graded math test. Write a short report for my child, then new practice questions.
 
-1. Copy this repo to your computer, and install [Node](https://nodejs.org) 22 or later.
-2. In the repo's folder, run `npm install`, then `npx playwright install chromium`.
-3. Open the folder in your assistant.
+First, read every mark on every page. Copy the teacher's scores exactly and never regrade. If the scores don't add up to the total, or something is hard to read, tell me. Don't guess.
 
-### If your assistant uses skills
+The report, written to my child as "you", in short, everyday words:
+- The score, and one specific thing that went well.
+- For each question that lost points: what was right, what went wrong, and how to do it next time, using the numbers from that problem.
+- If the paper doesn't show why points were lost, say so.
 
-It finds the `math-tests` skill by itself. Ask "Log this graded test", or call it by name:
+Then a part for me. I don't remember the math. Give me two questions to ask my child, in everyday words with no algebra, and the answers to listen for.
 
-| Assistant | Type |
-|---|---|
-| [Claude Code](https://code.claude.com/docs/en/skills) | `/math-tests` |
-| [Codex](https://learn.chatgpt.com/docs/build-skills.md), in the command line or an editor | `$math-tests` |
-| Codex, in the ChatGPT desktop app | `@math-tests` |
-| [GitHub Copilot](https://docs.github.com/en/copilot/concepts/customizations/agent-skills), in the command line or an editor's agent mode | `/math-tests` |
+The practice: 5 new questions on what was missed, as hard as the test, with new numbers and different answers. Check every answer. At the very end, so I can hide them, give one short solution for each.
+```
 
-### If it doesn't, paste this prompt
+You get the report and the practice in the chat. Check the scores against the paper before
+you share them, because an AI can misread a mark. For more, just ask: "Make them harder", or
+"5 more like question 2".
 
-For any other assistant that can open this folder and run commands:
+What you share goes to the company that runs your AI. Cover your child's name if you like.
 
-> Read `.agents/skills/math-tests/SKILL.md` in this folder and follow it. I'm the parent.
-> I'm sharing a graded math test. Log it and make the report.
+## Optional: printed PDFs
 
-For a chat website that can't open the folder, attach your test and these five files:
-`.agents/skills/math-tests/SKILL.md`, `test-maker/README.md`, `test-maker/skills.json`,
-`test-maker/example/record.json` and `test-maker/example/test.md`. Then paste:
+The chat is enough for most families. Setting up the test maker on a computer adds:
 
-> Follow the attached SKILL.md. I'm the parent. You can't run commands, so give me the text
-> of each file to save and the command to run. Log the attached graded test.
+- A printed report in the same layout every time, with a picture of your child's answer beside
+  each mistake.
+- A practice test with room to write, and a separate answer key.
+- A check, done by code and not the AI, that the scores add up.
+- A saved record of each test, so new practice can use the earlier ones. Without it, keep
+  using the same chat.
 
-## Which model
+To set it up, copy this repo to your computer and install [Node](https://nodejs.org) 22 or
+later. In the repo's folder, run:
 
-Start with your assistant's default model, and try the made-up quiz below. If it doesn't
-pass, switch to the strongest model you have that can read images. Whichever you use, check
-the scores against the paper and read the questions before you approve them.
+    npm install --omit=dev
+    npx playwright install --only-shell chromium
 
-## Try it first with a made-up quiz
+Then open the folder in an AI app that can run commands, such as Claude Code, Codex or GitHub
+Copilot. Add your photos and say:
 
-This takes two messages. The quiz is in `test-maker/example/try-it/`.
+> Read `.agents/skills/math-tests/SKILL.md` and follow it. I'm the parent. Log this graded
+> test and make the report.
 
-**1. Attach both pages of the quiz, and send:**
+Many of these apps find the steps by themselves, so "Log this graded test" may be enough. Your
+AI always shows you new questions and waits for your yes before it makes the final test.
 
-> Log this graded test and make the report. I'm only trying this out, so save it in a
-> temporary folder outside this repo.
+## Try it with a made-up test
 
-Then compare the report with [the expected scores](test-maker/example/try-it/answers-for-parents.md).
-They are on their own page so your assistant is less likely to read them first. If it says it
-opened that page, the try doesn't count.
+Use the two pictures in `test-maker/example/try-it/`, then compare with
+[the expected scores](test-maker/example/try-it/answers-for-parents.md).
 
-**2. Then send:**
-
-> Make a short practice test from what was missed.
-
-It passes if:
-
-- You get a question check PDF, with questions on the ideas that were missed.
-- Every answer is right. Ask to see them, and work them yourself.
-- It **stops and asks for your approval**. If it makes the final test without asking, it fails.
-
-Trying it may add a few lines to `test-maker/skills.json`. That's expected.
-
-## What has been tried
-
-| Assistant | Finds the steps | Passed the quiz on its default model |
+| Assistant | The pasted message | With the test maker |
 |---|---|---|
-| Claude Code | Yes | Not tried yet |
-| Codex, command line | Yes | Not tried yet |
-| GitHub Copilot, command line | Yes | Not tried yet |
+| ChatGPT | Passed, December 2026 | Not tried yet |
+| GitHub Copilot, on the web | Passed, December 2026 | See the command line, below |
+| Microsoft 365 Copilot, chat | Passed with an earlier, longer version | Can't run it |
+| Claude Code; Codex and GitHub Copilot, command line | Not tried yet | They find the steps. The made-up test is not tried yet. |
 | Others | Not tried yet | Not tried yet |
 
-If you try one, please open an issue with the assistant, the model and what happened. Use
-only the made-up quiz in an issue, never a child's work.
+If you try one, please open an issue with the assistant, the model and what happened. Never
+put a child's work in an issue.
 
-## Privacy
+The message changed a little after these tries. It now asks for one solution to each question
+instead of two, answers that differ from the test's, and everyday words in the parent's part.
 
-What you share goes to the company that runs your assistant. Check its privacy settings
-before you share a child's work, and cover the name if you like.
+## Changing the test maker's steps
 
-## Changing the steps
-
-The steps are kept twice, in `.agents/skills/` and `.claude/skills/`, because assistants
-look in different folders. Change both. `npm test` checks that they match.
+They are kept twice, in `.agents/skills/` and `.claude/skills/`, because AI apps look in
+different folders. Change both. `npm test` checks that they match.

@@ -3,4 +3,4 @@ node_modules/
 .dev.vars
 .env
 preview/
-test-maker/example/*.pdf
+test-maker/example/**/*.pdf

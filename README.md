@@ -6,6 +6,9 @@ their own theme. A parent sees everyone, with the answer keys.
 
 Every name, score and PIN in this repo is made up.
 
+**Just want help with a graded test?** You don't need any of this code. [Paste one
+message](ASSISTANTS.md) into your favorite AI.
+
 ## Try it
 
 You need [Node](https://nodejs.org) 22 or later. Nothing goes online.
@@ -47,17 +50,14 @@ you add them on the site:
 Copy the shape of the files in `site/sample/`, with the newest term first. To change the
 made-up scores themselves, edit those files and run `node scripts/sample-pdfs.mjs`.
 
-## Make tests
+## Graded tests and practice
 
-`test-maker/` turns a text file of questions into a printable test and answer key, and a
-graded test into a report. See [its README](test-maker/README.md).
+**The easy way:** [paste one message](ASSISTANTS.md) into any AI chat with photos of a graded
+test. You get a report and new practice, with nothing to install.
 
-### With your favorite AI assistant
-
-Share a photo or PDF of a graded test, and your assistant logs every question and makes the
-report. Ask for practice, and it writes questions, then waits for your approval before
-making the test. It follows one page of written steps, which work the same in any assistant.
-[ASSISTANTS.md](ASSISTANTS.md) shows how to set up yours, and has a made-up quiz to try first.
+`test-maker/` is the optional part that makes printed PDFs. It turns a graded test into a
+report, and a text file of questions into a test and answer key. See
+[its README](test-maker/README.md).
 
 ## How it works
 

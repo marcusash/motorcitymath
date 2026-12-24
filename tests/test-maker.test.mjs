@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
@@ -42,11 +42,46 @@ test('mistakes in the file stop the build', async () => {
   assert.match(await refusal((text) => text.replace('| scale-factor |', '| nope |')), /not in skills\.json/);
 });
 
+const example = async () => [JSON.parse(await read('example/record.json')), JSON.parse(await read('skills.json')), fileURLToPath(new URL('example/', folder))];
+
 test('a graded record must explain every lost point', async () => {
-  const [record, skills] = [JSON.parse(await read('example/record.json')), JSON.parse(await read('skills.json'))];
-  assert.deepEqual(validate(record, skills), []);
+  const [record, skills, pictures] = await example();
+  assert.deepEqual(validate(record, skills, pictures), []);
   assert.equal(score(record).earned, 29);
   record.questions[1].lost = [];
   record.date = '2026-02-30';
-  assert.match(validate(record, skills).join('\n'), /real date[\s\S]*0, but 4 were lost/);
+  assert.match(validate(record, skills, pictures).join('\n'), /real date[\s\S]*0, but 4 were lost/);
+});
+
+test('a report needs words for the child and parents, in plain language, and pictures of the answers', async () => {
+  const [record, skills, pictures] = await example();
+  const [, second, third, fourth, fifth] = record.questions.map((q) => q.lost[0]);
+  delete record.opening;
+  record.parents.help = [];
+  second.note = 'Two points were deducted.';
+  third.fix = 'word '.repeat(56);
+  delete fourth.work;
+  fifth.work.image = '../page-2.png';
+  assert.deepEqual(validate(record, skills, pictures), [
+    'opening is missing',
+    'parents.help needs one to three things to do',
+    'question 2: note says "deducted". Use a word a child would use',
+    'question 3: fix is 56 words. Keep it to 55',
+    'question 4: add work, the picture of this answer, or null if no picture shows it',
+    'question 5: work needs an image beside the record, and a box of [left, top, right, bottom] from 0 to 1',
+  ]);
+});
+
+test('every example makes a report', async () => {
+  for (const name of ['', 'fractions/', 'rational-expressions/']) {
+    const work = await mkdtemp(path.join(tmpdir(), 'report-test-'));
+    try {
+      await cp(new URL(`example/${name}`, folder), work, { recursive: true });
+      const { status, stderr } = spawnSync(process.execPath, [fileURLToPath(new URL('report.mjs', folder)), path.join(work, 'record.json')], { encoding: 'utf8' });
+      assert.equal(status, 0, stderr);
+      assert.match(await readFile(path.join(work, 'report.pdf'), 'latin1'), /^%PDF/);
+    } finally {
+      await rm(work, { recursive: true });
+    }
+  }
 });
