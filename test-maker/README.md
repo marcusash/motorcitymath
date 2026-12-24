@@ -4,7 +4,10 @@ Questions in, printable PDFs out, always in the same layout. An AI assistant or 
 writes the questions in one text file. A parent checks them before the test is made.
 Everything in `example/` is made up.
 
-It needs a browser to make the PDFs. Install it once with `npx playwright install chromium`.
+You need [Node](https://nodejs.org) 22 or later. In the repo's top folder, run these once:
+
+    npm install --omit=dev                           the test maker, without the website's tools
+    npx playwright install --only-shell chromium     the browser that makes the PDFs
 
     node test-maker/make.mjs check test-maker/example/test.md    question-check.pdf, to read first
     node test-maker/make.mjs final test-maker/example/test.md    practice-test.pdf and answer-key.pdf

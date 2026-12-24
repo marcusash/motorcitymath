@@ -11,7 +11,9 @@ There are three pieces, and only the first one is AI:
 ## Set it up
 
 1. Copy this repo to your computer, and install [Node](https://nodejs.org) 22 or later.
-2. In the repo's folder, run `npm install`, then `npx playwright install chromium`.
+2. In the repo's folder, run `npm install --omit=dev`, then
+   `npx playwright install --only-shell chromium`. This is all the test maker needs. To run the
+   website too, use plain `npm install`.
 3. Open the folder in your assistant.
 
 ### If your assistant uses skills
@@ -77,6 +79,7 @@ Trying it may add a few lines to `test-maker/skills.json`. That's expected.
 | Claude Code | Yes | Not tried yet |
 | Codex, command line | Yes | Not tried yet |
 | GitHub Copilot, command line | Yes | Not tried yet |
+| Microsoft 365 Copilot, chat | Not tried. It was given the files. | Yes, on Auto, December 2026. It wrote the text and made no PDFs. |
 | Others | Not tried yet | Not tried yet |
 
 If you try one, please open an issue with the assistant, the model and what happened. Use

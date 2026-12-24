@@ -6,8 +6,8 @@ description: Log a graded math test and make the next practice test. Use when a 
 # Math tests
 
 Run every command from the top folder of this repo. Read `test-maker/README.md` first: it
-has the file formats and the setup. If the packages are missing, run `npm install` and
-`npx playwright install chromium`.
+has the file formats and the setup. If the packages are missing, run
+`npm install --omit=dev` and `npx playwright install --only-shell chromium`.
 
 If you cannot run commands or save files, give the parent the full text of each file, where
 to save it, and the command to run. Then wait for them to say what it printed.
