@@ -16,9 +16,9 @@ The report, written to my child as "you", in short, everyday words:
 - For each question that lost points: what was right, what went wrong, and how to do it next time, using the numbers from that problem.
 - If the paper doesn't show why points were lost, say so.
 
-Then a part for me. I don't remember the math. Give me two questions to ask my child, and the answers to listen for.
+Then a part for me. I don't remember the math. Give me two questions to ask my child, in everyday words with no algebra, and the answers to listen for.
 
-The practice: 5 new questions on what was missed, as hard as the test. Solve each one twice. Put the answers at the very end, so I can hide them.
+The practice: 5 new questions on what was missed, as hard as the test, with new numbers and different answers. Check every answer. At the very end, so I can hide them, give one short solution for each.
 ```
 
 You get the report and the practice in the chat. Check the scores against the paper before
@@ -60,12 +60,17 @@ Use the two pictures in `test-maker/example/try-it/`, then compare with
 
 | Assistant | The pasted message | With the test maker |
 |---|---|---|
+| ChatGPT | Passed, December 2026 | Not tried yet |
+| GitHub Copilot, on the web | Passed, December 2026 | See the command line, below |
 | Microsoft 365 Copilot, chat | Passed with an earlier, longer version | Can't run it |
 | Claude Code; Codex and GitHub Copilot, command line | Not tried yet | They find the steps. The made-up test is not tried yet. |
 | Others | Not tried yet | Not tried yet |
 
 If you try one, please open an issue with the assistant, the model and what happened. Never
 put a child's work in an issue.
+
+The message changed a little after these tries. It now asks for one solution to each question
+instead of two, answers that differ from the test's, and everyday words in the parent's part.
 
 ## Changing the test maker's steps
 
